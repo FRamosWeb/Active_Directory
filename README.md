@@ -9,7 +9,9 @@ Implementación de un entorno corporativo aislado con **Windows Server 2025** y 
 El laboratorio opera sobre una **Red Interna** aislada en VirtualBox para evitar conflictos DHCP con la red anfitriona y simular una intranet corporativa:
 
 | Rol | Hostname | Sistema Operativo | Dirección IP | Máscara | DNS Preferido |
+
 | **Controlador de Dominio / DNS** | `SRV-DC01` | Windows Server 2025 Eval | `192.168.50.10` | `255.255.255.0` | `192.168.50.10` |
+
 | **Estación de Trabajo Cliente** | `DESKTOP-A0RQMAT` | Windows 11 Enterprise Eval| `192.168.50.20` | `255.255.255.0` | `192.168.50.10` |
 
 * **Dominio:** `srv.local` (NetBIOS: `SRV`)
