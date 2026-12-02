@@ -17,7 +17,7 @@ El laboratorio opera sobre una **Red Interna** aislada en VirtualBox para evitar
 * **Dominio:** `srv.local` (NetBIOS: `SRV`)
 * **Validación de conectividad:** Pruebas exitosas mediante `ping 192.168.50.10` y resolución de nombres con `ping srv.local` antes de integrar el equipo al dominio.
 
-![Evidencia de red y dominio](assets/01-red-dns.png)
+![Evidencia de red](assets/01-IP-cmd.png)
 
 ---
 
@@ -28,7 +28,7 @@ En lugar de alojar cuentas en el contenedor predeterminado `Users`, se crearon *
 * **`Support_TI`:** Contiene la cuenta administrativa del analista (`f.ramos`), asignada al grupo `Domain Admins` manteniendo `Domain Users` como grupo principal (*Primary Group*) para garantizar compatibilidad de permisos base.
 * **`Ventas`:** Contiene las cuentas de usuarios estándar sin privilegios administrativos (ej. `jperez`).
 
-![Consola ADUC con OUs configuradas](assets/02-estructura-ou.png)
+![Consola ADUC con OUs configuradas](assets/02-estructura-ou.gif)
 
 ---
 
@@ -36,11 +36,11 @@ En lugar de alojar cuentas en el contenedor predeterminado `Users`, se crearon *
 
 ### Caso A: Integración de equipo al dominio y resolución de incidencia de cuenta
 * **Objetivo:** Unir la estación Windows 11 al dominio `srv.local` utilizando credenciales delegadas de soporte.
-* **Incidencia detectada:** Durante el primer intento de unión, el sistema devolvió el error *"This user can't sign in because this account is currently disabled"* (y posteriormente la restricción de cambio obligatorio de contraseña en el primer inicio de sesión).
-* **Resolución:** Diagnóstico en `dsa.msc` diferenciando una cuenta deshabilitada administrativamente (*Account is disabled*) frente a un bloqueo por intentos fallidos (*Unlock account*). Se habilitó la cuenta, se desmarcó el cambio obligatorio de clave para permitir la autenticación no interactiva y se completó la unión.
+* **Incidencia detectada:** Durante el primer intento de inicio de sesión, el sistema devolvió el error *"The user's password must be changed before logging on the first time"* (la restricción de cambio obligatorio de contraseña en el primer inicio de sesión).
+* **Resolución:** Diagnóstico en `dsa.msc` donde se desmarcó el cambio obligatorio de clave para permitir la autenticación no interactiva y se completó la unión.
 
-![Error de cuenta deshabilitada](assets/03-error-cuenta-deshabilitada.png)
-![Flujo de resolución e unión al dominio](assets/04-union-dominio.gif)
+![Error al Intentar iniciar sesion](assets/04-firsttry.gif)
+![Flujo de resolución e unión al dominio](assets/05-aftersolution.gif)
 
 ---
 
