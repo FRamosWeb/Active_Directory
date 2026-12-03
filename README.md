@@ -19,8 +19,9 @@ El laboratorio opera sobre una **Red Interna** aislada en VirtualBox para evitar
 <details>
   <summary>▶️ Ver demostración</summary>
   <br>
+  
 ![Evidencia de red](assets/01-IP-cmd.png)
-</details>
+  </details>
 ---
 
 ## 2. Estructura Organizativa y Gobernanza (OUs)
@@ -32,6 +33,7 @@ En lugar de alojar cuentas en el contenedor predeterminado `Users`, se crearon *
 <details>
   <summary>▶️ Ver demostración</summary>
   <br>
+  
 ![Consola ADUC con OUs configuradas](assets/02-estructura-ou.gif)
 </details>
 ---
@@ -45,12 +47,14 @@ En lugar de alojar cuentas en el contenedor predeterminado `Users`, se crearon *
 <details>
   <summary>▶️ Ver demostración (Inicio de sesion)</summary>
   <br>
+  
 ![Error al Intentar iniciar sesion](assets/04-firsttry.gif)
   </details>
   
   <details>
   <summary>▶️ Ver demostración (Solución)</summary>
   <br>
+    
 ![Flujo de resolución e unión al dominio](assets/05-aftersolution.gif)
 </details>
 ---
