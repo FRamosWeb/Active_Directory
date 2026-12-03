@@ -63,19 +63,38 @@ En lugar de alojar cuentas en el contenedor predeterminado `Users`, se crearon *
 * **Objetivo:** Atender un ticket de olvido de contraseña para el usuario estándar `jperez` cumpliendo políticas de confidencialidad (el analista no conoce la clave final).
 * **Acción ejecutada:** Asignación de contraseña temporal desde `dsa.msc` habilitando la opción **User must change password at next logon**.
 * **Verificación:** Al iniciar sesión en Windows 11 con la clave temporal, el sistema intercepta el acceso y exige al usuario definir una contraseña personal antes de cargar el escritorio.
+<details>
+  <summary>▶️ Ver demostración</summary>
+  <br>
 
-![Cambio obligatorio de contraseña en cliente](assets/05-reset-password.png)
+![Cambio obligatorio de contraseña en cliente](assets/tempsw-actv.gif)
+</details>
 
+<details>
+  <summary>▶️ Ver demostración (Inicio de sesion y cambio de contraseña temporal)</summary>
+  <br>
+
+![Cambio obligatorio de contraseña en cliente](assets/08-chtempps.gif)tempsw-actv.gif
+</details>
 ---
 
 ### Caso C: Despliegue de Política de Grupo (GPO) por Unidad Organizativa
 * **Objetivo:** Restringir el acceso al **Panel de Control** y a la **Configuración de Windows** para usuarios estándar (`Ventas`), manteniendo el acceso completo para el equipo de `Support_TI`.
 * **Configuración aplicada:** Creación y vinculación de `GPO_Bloquear_PanelControl` exclusivamente sobre la OU `Ventas` (`User Configuration > Policies > Administrative Templates > Control Panel > Prohibit access to Control Panel and PC settings` → **Enabled**).
 * **Verificación:** Sincronización inmediata en el cliente mediante `gpupdate /force` y confirmación del bloqueo al intentar abrir el Panel de Control.
+<details>
+  <summary>▶️ Ver demostración </summary>
+  <br>
+  
+![Configuración de GPO](assets/09-confou.gif)
+</details>
 
-![Configuración de GPO](assets/06-configuracion-gpo.gif)
-![Mensaje de restricción activa en el cliente](assets/07-bloqueo-gpo-cliente.png)
-
+<details>
+  <summary>▶️ Ver demostración de configuracion del OU</summary>
+  <br>
+  
+![Mensaje de restricción activa en el cliente](assets/upd-test.gif)
+</details>
 ---
 
 ## 4. Habilidades Técnicas Aplicadas
